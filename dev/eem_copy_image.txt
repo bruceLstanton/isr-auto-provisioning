@@ -1,0 +1,66 @@
+!!!!THIS IS THE WORKING ONE
+!
+!
+! On initial load, the event timer countdown provides time for boot and USB mounting.
+! On a subsequent boot, the applet runs again and checks the version/marker.
+!
+event manager environment USB_IMAGE c1100-universalk9.17.15.06.SPA.bin
+!
+event manager applet USB_BUNDLE_PROVISION authorization bypass
+ event timer countdown time 45 maxrun 180
+ action 001.0 cli command "enable"
+ action 002.0 syslog msg "USB-PROV: Checking IOS XE version and prior attempts"
+ action 003.0 cli command "show version"
+ action 004.0 regexp "Version 17\\.15\\.(06|6)([^0-9]|$)" "$_cli_result" match
+ action 005.0 if $_regexp_result eq "1"
+ action 006.0  cli command "show boot"
+ action 007.0  regexp "$USB_IMAGE" "$_cli_result" match
+ action 008.0  if $_regexp_result eq "1"
+ action 009.0   syslog msg "USB-PROV - action 009.0: Target version and boot image verified; cleaning up"
+ action 010.0   cli command "configure terminal"
+ action 011.0   cli command "no event manager applet USB_BUNDLE_PROVISION"
+ action 012.0   cli command "end"
+ action 013.0   cli command "write memory"
+ action 014.0   exit
+ action 015.0  end
+ action 016.0 end
+ action 017.0 cli command "dir bootflash:usb-prov.attempted"
+ action 018.0 regexp "No such file|Error opening|not found" "$_cli_result" match
+ action 019.0 if $_regexp_result eq "0"
+ action 020.0  syslog msg "USB-PROV - action 020.0: Prior attempt marker exists; refusing another upgrade"
+ action 021.0  exit
+ action 022.0 end
+ action 022.1 syslog msg "USB-PROV - action 022.1: Image variable = $USB_IMAGE"
+ action 022.2 cli command "dir usb0:$USB_IMAGE"
+ action 022.3 syslog msg "USB-PROV - action 022.3: Directory result = $_cli_result"
+ action 023.0 cli command "dir usb0:$USB_IMAGE"
+ action 024.0 string match "*$USB_IMAGE*" "$_cli_result"
+ action 024.1 syslog msg "USB-PROV - action 024.1: USB image match result = $_string_result"
+ action 025.0 if $_string_result eq "0"
+ action 026.0  syslog msg "USB-PROV - action 026.0: USB image not found. Aborting"
+ action 027.0  exit
+ action 028.0 end
+ action 029.0 syslog msg "USB-PROV - action 029.0: Copying image to internal flash"
+ action 029.1 cli command "configure terminal"
+ action 029.5 cli command "file prompt quiet"
+ action 029.9 cli command "exit"
+ action 030.0 cli command "copy usb0:$USB_IMAGE bootflash:$USB_IMAGE"
+ action 030.5 syslog msg "USB-PROV - action 030.5: Copy command completed"
+ action 031.0 wait 5
+ action 032.0 cli command "dir bootflash:$USB_IMAGE"
+ action 033.0 string match "*$USB_IMAGE*" "$_cli_result"
+ action 033.1 syslog msg "USB-PROV - action 033.1: Bootflash image match result = $_string_result"
+ action 033.2 if $_string_result eq "0"
+ action 033.3  syslog msg "USB-PROV - action 033.3: Image not found in bootflash after copy. Aborting"
+ action 033.4  exit
+ action 034.0 elseif $_string_result eq "1"
+ action 035.0  cli command "copy running-config bootflash:usb-prov.attempted"
+ action 036.0  cli command "configure terminal"
+ action 037.0  cli command "end"
+ action 038.0  cli command "write memory"
+ action 039.0  syslog msg "EEM: Triggering router reload."
+ action 040.0  cli command "reload" pattern "anyway"
+ action 041.0  cli command "y" pattern "confirm"
+ action 042.0  cli command "y"
+ action 043.0 end
+ action 044.0 exit
