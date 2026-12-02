@@ -5,7 +5,7 @@
 ! On a subsequent boot, the applet runs again and checks the version/marker.
 !
 event manager applet USB_BUNDLE_PROVISION authorization bypass
- event timer countdown time 45 maxrun 180
+ event timer countdown time 15 maxrun 180
  action 0025 cli command "enable"
  action 0030 cli command "terminal length 0"
  action 0035 cli command "show version | include Cisco IOS XE Software, Version"
