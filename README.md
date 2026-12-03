@@ -7,7 +7,7 @@
 This is an early work-in-progress. Use at your own risk.
 Yes, I know a Cat 8300 is not an ISR. Inter-platform portability was a late addition.
 
-## Supported platforms
+## Supported Platforms
 
 | Platform | IOS XE bundle filename |
 | --- | --- |
@@ -16,7 +16,7 @@ Yes, I know a Cat 8300 is not an ISR. Inter-platform portability was a late addi
 
 The router must be running a supported `.bin` from `bootflash:` in bundle mode. Use a USB drive that IOS XE mounts as `usb0:`. Allow enough free space in bootflash for the TAR and extracted files, the backup of the running image, and the staged image.
 
-## Prepare the USB drive
+## Prepare the USB Drive
 
 1. Format the flash drive as FAT32
 2. Put `ciscortr.cfg` in the USB root. Do not rename it.
@@ -24,7 +24,7 @@ The router must be running a supported `.bin` from `bootflash:` in bundle mode. 
 4. If the deployment uses a provisioning archive, put its `.tar` file in the USB root. Use three or four letters followed by one or more digits, such as `abc99.tar` or `abcd99.tar`.
 5. Use one matching archive and one matching image per platform. The applet uses the first matching entry returned by the directory listing.
 
-## Run provisioning
+## Provisioning Process
 
 1. Insert the USB drive into an ISR 11xx or Catalyst 83xx that has no configuration.
 2. Power on the router.
@@ -41,7 +41,7 @@ The applet performs these steps in order.
 3. Finds a USB image for the hardware platform. If bootflash already contains an image file of the same filename and byte count, the applet exits. Otherwise, it compares versions and proceeds only if the USB image is newer.
 4. Copies the newer image to `bootflash:/`, checks the reported copy byte count against the USB listing, and reloads. The router uses its existing boot settings. A successful copy and reload confirm staging only. Check `show version` after the reload to see which image actually booted.
 
-## Verify and troubleshoot
+## Verify and Troubleshoot
 
 ```text
 show version | include System image file is
@@ -55,14 +55,7 @@ show logging | include USB-PROV
 - **Backup or copy failed.** Check available bootflash space and the listed source files. The applet exits on a TAR, backup, or image copy that fails its output check, or when the IOS image copy reports a different byte count.
 - **Image already exists.** The filename and byte count matched, so the applet skipped the image copy and reload. The TAR and backup steps run before this check.
 
-## Repository files
-
-| Path | Purpose |
-| --- | --- |
-| [`ciscortr.cfg`](ciscortr.cfg) | Router configuration and current provisioning applet |
-| [`ARTIFACTS/factory_default_startup.cfg`](ARTIFACTS/factory_default_startup.cfg) | Factory-default startup configuration reference |
-| [`ARTIFACTS/eem_copy_image.txt`](ARTIFACTS/eem_copy_image.txt) | Image-copy applet reference |
-| [`ARTIFACTS/eem_reboot.txt`](ARTIFACTS/eem_reboot.txt) | EEM reload prompt examples |
+## General Info
 
 Image files and TAR files are ignored by Git. Supply deployment archives and IOS XE images when preparing the USB drive.
 
