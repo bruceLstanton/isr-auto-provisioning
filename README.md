@@ -26,8 +26,9 @@ The router must be running a supported `.bin` from `bootflash:` in bundle mode. 
 
 ## Provisioning Process
 
-1. Insert the USB drive into an ISR 11xx or Catalyst 83xx that has no configuration.
-2. Power on the router.
+1. Power off the router.
+2. Insert the USB drive into an ISR 11xx or Catalyst 83xx that has no configuration.
+3. Power on the router.
 
 The router will populate the running configuration with the contents of `ciscortr.cfg` which contains the applet.
 
