@@ -1,6 +1,6 @@
 # ISR Auto Provisioning
 
-[ciscortr.cfg](ciscortr.cfg) is a boostrap file meant for auto-provisioning of Cisco ISR 1100 and Catalyst 8300 series platforms via USB. The purpose of this project is to automate the provisioning of devices within restrictive environments. That is accomplished by leveraging an Embedded Event Manager applet within the bootstrap file. "Provisioning" within the context of this project includes software installation and device configuration.
+[ciscortr.cfg](ciscortr.cfg) is a boostrap file meant for auto-provisioning of Cisco ISR 1100 and Catalyst 8300 series platforms via USB. The purpose of this project is to automate the provisioning of devices within restrictive environments and is accomplished by leveraging an Embedded Event Manager applet within the bootstrap file. "Provisioning" within the context of this project includes software installation and device configuration.
 
 ## Disclaimer
 
