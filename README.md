@@ -4,8 +4,8 @@
 
 ## Disclaimer
 
-This is an early work-in-progress. Use at your own risk.
-Yes, I know a Cat 8300 is not an ISR. Inter-platform portability was a late addition.
+This is an early work-in-progress. `ciscortr.cfg` does not set the boot configuration or save any configuration changes at this time. Regardless, use at your own risk.
+Yes, I know a Cat 8300 is not an ISR. Inter-platform portability was a later addition.
 
 ## Supported Platforms
 
