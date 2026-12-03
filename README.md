@@ -9,7 +9,7 @@ Yes, I know a Cat 8300 is not an ISR. Inter-platform portability was a later add
 
 ## Supported Platforms
 
-| Platform | IOS XE bundle filename |
+| Platform | IOS XE filename formats (bundle mode) |
 | --- | --- |
 | Cisco ISR 1100 | `c1100-universalk9.<version>.SPA.bin` |
 | Cisco Catalyst 8300 | `c8000be-universalk9.<version>.SPA.bin` |
