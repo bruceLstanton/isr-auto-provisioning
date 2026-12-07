@@ -32,7 +32,7 @@ The router must be running a supported `.bin` from `bootflash:` in bundle mode. 
 
 The router will populate the running configuration with the contents of `ciscortr.cfg` which contains the applet.
 
-The applet will execute after 15 seconds and run for up to 600 seconds. A successful image copy triggers a reload.
+The applet will execute after 15 seconds and run for up to 600 seconds. It reloads after the image copy is verified and the new boot configuration is saved.
 
 
 The applet performs these steps in order.
@@ -40,7 +40,7 @@ The applet performs these steps in order.
 1. Sets `file prompt quiet` for file operations. If it finds a matching TAR, it copies the archive to `bootflash:/`, replacing a same-named archive, and extracts it into `bootflash:/`. If no TAR matches, it continues.
 2. Creates `bootflash:/BACKUP` if needed. It identifies the running IOS-XE image file from `show version` and copies it to `BACKUP` if a it does not exist there.
 3. Finds a USB image for the hardware platform. If bootflash already contains an image file of the same filename and byte count, the applet exits. Otherwise, it compares versions and proceeds only if the USB image is newer.
-4. Copies the newer image to `bootflash:/`, checks the reported copy byte count against the USB listing, and reloads. The router uses its existing boot settings. A successful copy and reload confirm staging only. Check `show version` after the reload to see which image actually booted.
+4. Copies the newer image to `bootflash:/` and checks the reported copy byte count against the USB listing. It sets the new bundle as the sole boot target and verifies the entry. The `USB_PROVISION_RELOAD` helper checks that the old bundle and its `BACKUP` copy have the same byte count, removes `USB_BUNDLE_PROVISION`, and saves the configuration. It then deletes the old bundle from the bootflash root and verifies its absence before reloading. The backup copy remains in `bootflash:/BACKUP`. The helper remains configured and exits if the provisioning applet is absent. Check `show version` after the reload to confirm which image booted.
 
 ## Verify and Troubleshoot
 
